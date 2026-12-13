@@ -50,8 +50,8 @@ if __name__ == "__main__":
     m = m.filter(ImageFilter.GaussianBlur(14))
     boca = {"aberta": base}
     for n in MOUTHS: boca[n] = Image.composite(Image.open(os.path.join(D, f"boca-{n}.png")).convert("RGB").resize((W, H)), base, m)
-    # "o queee?": repouso / ó aberto / qu / eee / grito / repouso, com 1 quadro de mistura entre formatos
-    roteiro = [("repouso", 4), ("oaberto", 5), ("o", 2), ("e", 6), ("aberta", 4), ("repouso", 6)]
+    # "o queee?" falado "u kêêê?": repouso / u (lábios em bico) / k / eee / grito / repouso, com 1 quadro de mistura
+    roteiro = [("repouso", 4), ("o", 6), ("repouso", 1), ("e", 6), ("aberta", 4), ("repouso", 6)]
     seq = []
     for k, (n, q) in enumerate(roteiro):
         if k: seq.append(Image.blend(boca[roteiro[k-1][0]], boca[n], .5))
