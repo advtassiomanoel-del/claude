@@ -8,6 +8,8 @@ KEEP = ("Edit ONLY her mouth and jaw. Keep EVERYTHING else pixel-identical: same
         "eyes, frowning eyebrows, hair, skin, necklace, top, dark background and the pink caption. ")
 MOUTHS = {"fechada": "Lips pressed tightly together in anger, mouth closed.",
           "o": "Mouth forming a round 'O' vowel, lips rounded and pushed forward, as if saying 'ooo'.",
+          "repouso": "Lips relaxed and slightly parted, still angry, natural resting mouth just before speaking.",
+          "oaberto": "Jaw dropped and mouth wide open in a tall oval, as if saying an open Portuguese 'ó' sound loudly.",
           "e": "Mouth wide and stretched sideways saying 'eee', teeth visible, as if shouting 'queee'."}
 LEGENDA = ("Change ONLY the caption: the first letter must be a lowercase 'o', so the text reads exactly 'o queee?' "
            "(all lowercase), same bold rounded pink font with white outline, same size and position. "
@@ -48,13 +50,18 @@ if __name__ == "__main__":
     m = m.filter(ImageFilter.GaussianBlur(14))
     boca = {"aberta": base}
     for n in MOUTHS: boca[n] = Image.composite(Image.open(os.path.join(D, f"boca-{n}.png")).convert("RGB").resize((W, H)), base, m)
-    # "o queee?" a ~6 qps: o / qu / eee / grito / pausa
-    seq = ["fechada"]*3 + ["o"]*3 + ["fechada"] + ["e"]*6 + ["aberta"]*4 + ["fechada"]*6
-    tremida = {13: (-6, 0), 14: (6, 2), 15: (-4, -2), 16: (4, 0)}  # treme no grito
+    # "o queee?": repouso / ó aberto / qu / eee / grito / repouso, com 1 quadro de mistura entre formatos
+    roteiro = [("repouso", 4), ("oaberto", 5), ("o", 2), ("e", 6), ("aberta", 4), ("repouso", 6)]
+    seq = []
+    for k, (n, q) in enumerate(roteiro):
+        if k: seq.append(Image.blend(boca[roteiro[k-1][0]], boca[n], .5))
+        seq += [boca[n]] * q
+    grito = sum(q + 1 for _, q in roteiro[:4])  # primeiro quadro do grito
+    tremida = {grito: (-6, 0), grito+1: (6, 2), grito+2: (-4, -2), grito+3: (4, 0)}
     frames = []
-    for i, n in enumerate(seq):
+    for i, b in enumerate(seq):
         f = Image.new("RGB", (W, H), (13, 17, 23)); dx, dy = tremida.get(i, (0, 0))
-        f.paste(boca[n], (dx, dy)); frames.append(f)
+        f.paste(b, (dx, dy)); frames.append(f)
     g = os.path.join(D, "o-queee-falando.gif")
     frames[0].save(g, save_all=True, append_images=frames[1:], duration=170, loop=0, optimize=True)
     assert Image.open(g).n_frames > 1; print("gif", g, len(frames), "quadros")
