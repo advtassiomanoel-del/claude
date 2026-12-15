@@ -1,0 +1,10 @@
+{
+  "extraKnownMarketplaces": {
+    "scrolltide": {
+      "source": { "source": "github", "repo": "scrolltide/ai-studio-skill" }
+    }
+  },
+  "enabledPlugins": {
+    "ai-studio@scrolltide": true
+  }
+}
