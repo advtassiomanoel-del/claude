@@ -1,10 +1,17 @@
 {
   "extraKnownMarketplaces": {
     "scrolltide": {
-      "source": { "source": "github", "repo": "scrolltide/ai-studio-skill" }
+      "source": {
+        "source": "github",
+        "repo": "scrolltide/ai-studio-skill"
+      }
     }
   },
   "enabledPlugins": {
-    "ai-studio@scrolltide": true
+    "ai-studio@scrolltide": true,
+    "components@scrolltide": true,
+    "shaders@scrolltide": true,
+    "sections@scrolltide": true,
+    "ui@scrolltide": true
   }
 }
